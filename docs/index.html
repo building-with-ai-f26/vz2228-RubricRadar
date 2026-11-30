@@ -273,6 +273,7 @@
       <div class="log-entry">
         <h3>Build 1 · Intent.md & Throwaway Prototype (Due Nov 9)</h3>
         <ul>
+          <li><strong>Nov 30 Build 3 audit evidence.</strong> The live signed-out app’s HTML, 59 linked assets and 40 session messages showed no secret-key matches. All 64 Python and seven Node checks passed locally, including the per-visitor model limit. The encrypted manual Supabase backup passed local archive verification.</li>
           <li><strong>Nov 24–25 Build 4 evidence.</strong> Ten paired synthetic trials scored 36/40 before and 38/40 after a review prompt change. Two user reports prompted fixes for a token-limit error and hard-to-find saved reviews. The second user tested on the builder’s laptop while signed in with the builder’s account. Release 8ddfea7 passed 63 Python and seven Node checks locally. The public app reopened a sample review and completed one synthetic guest review with masked replay. The builder reported three hours of work across the week. <a href="#build-4">See the Build 4 scorecard</a>.</li>
           <li><strong>Nov 24 model output budgets.</strong> A tester reported an output token limit error. The affected stage is unknown. The local extraction budget rose to 10,000 tokens, and the draft review default and maximum rose to 50,000. Focused tests reproduced the old budgets. The release preflight passed all 63 Python tests and seven Node tests. Live provider verification and deployment remained pending at this checkpoint. See tests/README.md.</li>
           <li><strong>Nov 22 evidence review.</strong> The deployed app passed a public desktop startup check, one synthetic guest review, and the builder’s Google sign-in after an OAuth origin fix. Model accuracy beyond the recorded examples, a classmate phone walkthrough, live archive saves, and live replay masking remain open. The Python and Node suites were not rerun for this checkpoint.</li>
@@ -341,10 +342,12 @@
       </div>
 
       <div class="log-entry">
-        <h3>Build 3 · Build.exe: The Core Workflow (Due Nov 23)</h3>
+        <h3 id="build-3">Build 3 · Build.exe: The Core Workflow (Due Nov 23)</h3>
         <ul>
+          <li><strong>Build 3 time and spend.</strong> The builder reported approximately 3.5 hours. ChatGPT Plus covered Codex usage. The OpenRouter dashboard showed $0.01986 across the two recorded usage days ($0.0147 on Nov 17 and $0.00516 on Nov 22).</li>
+          <li><strong>Nov 30 audit follow-up.</strong> The live signed-out app’s HTML, 59 linked assets and 40 session messages showed no secret-key matches. The resubmission release limits each visitor to three extractions and three reviews per rolling hour. An encrypted manual Supabase backup was created and verified. <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/blob/main/SECURITY.md">Security audit</a>.</li>
           <li><strong>Nov 22 public deployment.</strong> The first deploy was blocked by the course organization’s GitHub OAuth settings. The retry after professor approval went live on Python 3.14.10. A signed-out desktop browser opened the app, and guest demo fill and the read-only sample worked. The builder’s sign-in reached My classes after adding the hosted origin to the Google Web client. <a href="https://rubricradar.streamlit.app/">Live app</a>.</li>
-          <li><strong>Nov 22 live review.</strong> One synthetic guest review used two model calls and reported 4 Met, 1 Partially Met, 1 Missing and 0 Needs Review across six requirements. No verified revision priorities were returned. Exact inference cost and active hours were unreported.</li>
+          <li><strong>Nov 22 live review.</strong> One synthetic guest review used two model calls and reported 4 Met, 1 Partially Met, 1 Missing and 0 Needs Review across six requirements. No verified revision priorities were returned.</li>
           <li><strong>Nov 19 synthetic archive workflow.</strong> Hosted Supabase refused a genuinely expired token, and the synthetic app flow verified explicit saving, account and project isolation, reopening without a model call, and cleanup. Batch 4 local request controls and feedback rendering checks passed.</li>
           <li><strong>Nov 19 hosted isolation.</strong> Both test users accessed their own synthetic fixtures. Cross-account reads and mutations affected zero rows, the forged-owner write returned HTTP 403, and cross-owner parent writes returned HTTP 409. The fixtures were removed and both sessions signed out. Archive access stays disabled. <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/blob/main/tests/evidence/supabase-two-account-isolation-2026-11-19.png">Refused-write screenshot</a>.</li>
           <li><strong>Nov 18 Google configuration:</strong> Replaced email/password forms with an official Google popup button and nonce-bound Supabase exchange. Hosted schema installation succeeded; Google provider enabled, Email disabled, local origins and one NYU test user configured. Local settings saved with archive gate false. Python recovery suite: 61 passed after one recorded AppTest timeout; seven Node checks passed (four analytics + three Google protocol). Builder requested finishing configuration without further/live testing. Google browser flow, SQL/two-account proof, phone/replay and deployment remain pending. No new model calls, commit/push or public app deployment. Full evidence in tests/README.md.</li>
@@ -356,9 +359,13 @@
           <li><strong>Real agent mistake rule:</strong> Inspect actual screenshot format before validation/renaming; a November 15 PNG-only check rejected valid JPEG evidence.</li>
           <li><strong>Nov 17 batch 2:</strong> Added backend auth/archive modules, transactional RLS migration, same-owner parent constraints, immutable snapshots, duplicate-save protection, rollback-only SQL tests and setup guidance. No new dependencies; app.py unchanged. 46 mocked Python tests, three analytics checks and pip check passed; database/email/API checks unrun.</li>
           <li><strong>Nov 17 batch 3:</strong> Implemented local guest/account/library UI, read-only synthetic sample and Load demo example. 61 mocked Python tests and four analytics checks passed; sample browsing and demo fill manually verified in Chrome. Cloud gate remains off. A preview hot-reload ImportError was resolved by restarting Streamlit; no failing automated runs.</li>
-          <li><strong>Remaining checks.</strong> Finish the audit and verify the classmate phone workflow, hosted archive save and reopen, and live PostHog events and replay masking.</li>
-          <li><strong>Cost &amp; time:</strong> No new model calls in batch 1 ($0 inference); development/service cost and active hours unreported.</li>
+          <li><strong>Remaining checks.</strong> Classmate phone use, hosted archive save and reopen, and signed-in replay masking still need verification.</li>
+          <li><strong>Batch 1 inference spend.</strong> No new model calls ($0 inference).</li>
         </ul>
+        <figure style="margin:1rem 0">
+          <a href="images/posthog-live-events-2026-11-30.png"><img src="images/posthog-live-events-2026-11-30.png" alt="PostHog Activity filtered to ui_clicked events with action confirm_review, showing two results from rubricradar.streamlit.app" width="1142" height="1372" loading="lazy" style="display:block;width:100%;max-width:620px;height:auto;border-radius:8px" /></a>
+          <figcaption class="meta">PostHog Activity captured November 30. Two confirmation clicks came from the hosted Rubric Radar app. The Person column is hidden.</figcaption>
+        </figure>
       </div>
 
       <div class="log-entry" id="build-4">

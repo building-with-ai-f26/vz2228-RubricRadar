@@ -139,6 +139,27 @@ class ContractTests(unittest.TestCase):
                 evaluate(INSTRUCTIONS, DRAFT, REQS)
                 self.assertEqual(model.call_args.kwargs['max_tokens'], expected)
 
+    @patch.dict(os.environ, {'OPENROUTER_API_KEY': 'synthetic-test-key'})
+    @patch('radar.request.build_opener')
+    def test_visitor_limit_blocks_each_action_before_provider_connection(self, build_opener):
+        opener = build_opener.return_value
+        opener.open.side_effect = URLError('synthetic network failure')
+        gate = _RequestGate(max_starts=30, max_in_flight=2)
+        with patch('radar._MODEL_REQUESTS', gate), patch('radar.time.monotonic', return_value=10000) as clock:
+            for action in (extract, lambda instructions, draft, visitor: evaluate(instructions, draft, REQS, visitor=visitor)):
+                for _ in range(3):
+                    with self.assertRaisesRegex(ReviewError, 'could not connect'):
+                        action(INSTRUCTIONS, DRAFT, visitor=b'first-visitor')
+                started = opener.open.call_count
+                with self.assertRaisesRegex(ReviewError, 'hourly limit for this AI action'):
+                    action(INSTRUCTIONS, DRAFT, visitor=b'first-visitor')
+                self.assertEqual(opener.open.call_count, started)
+                with self.assertRaisesRegex(ReviewError, 'could not connect'):
+                    action(INSTRUCTIONS, DRAFT, visitor=b'second-visitor')
+            clock.return_value = 13600
+            with self.assertRaisesRegex(ReviewError, 'could not connect'):
+                extract(INSTRUCTIONS, DRAFT, visitor=b'first-visitor')
+
     @patch('radar.call_model')
     def test_invalid_review_budget_is_blocked_before_request(self, model):
         for setting in ('abc', '0', '-1', '50001'):

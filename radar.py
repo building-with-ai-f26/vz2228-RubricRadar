@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import json
 import os
 import re
+from secrets import token_bytes
 import ssl
 from threading import Lock
 import time
@@ -19,6 +20,8 @@ INSTRUCTION_LIMIT = 12_000
 DRAFT_LIMIT = 30_000
 MAX_REQUIREMENTS = 25
 REVIEW_OUTPUT_TOKEN_LIMIT = 50_000
+VISITOR_ACTION_LIMIT = 3
+VISITOR_HASH_KEY = token_bytes(32)
 
 
 class ReviewError(Exception):
@@ -30,26 +33,32 @@ class ReviewError(Exception):
 
 
 class _RequestGate:
-    """Share one rolling hourly allowance and concurrency limit across sessions in this process."""
+    """Keep hourly provider and visitor limits in the same process-wide window."""
 
-    def __init__(self, max_starts, max_in_flight):
+    def __init__(self, max_starts, max_in_flight, max_visitor_starts=VISITOR_ACTION_LIMIT):
         self.max_starts = max_starts
         self.max_in_flight = max_in_flight
+        self.max_visitor_starts = max_visitor_starts
         self.starts = deque()
         self.in_flight = 0
         self.lock = Lock()
 
     @contextmanager
-    def admit(self):
+    def admit(self, visitor_action=None):
         with self.lock:
             now = time.monotonic()
-            while self.starts and self.starts[0] <= now - 3600:
+            while self.starts and self.starts[0][0] <= now - 3600:
                 self.starts.popleft()
+            if visitor_action is not None and sum(
+                action == visitor_action for _, action in self.starts
+            ) >= self.max_visitor_starts:
+                raise ReviewError('You reached the hourly limit for this AI action. '
+                                  'Your inputs are preserved. Try again later.')
             if len(self.starts) >= self.max_starts:
                 raise ReviewError('Rubric Radar reached its hourly AI request limit. Your inputs are preserved. Try again later.')
             if self.in_flight >= self.max_in_flight:
                 raise ReviewError('Rubric Radar is handling other AI requests. Your inputs are preserved. Try again shortly.')
-            self.starts.append(now)
+            self.starts.append((now, visitor_action))
             self.in_flight += 1
         try:
             yield
@@ -175,7 +184,7 @@ def validate_evaluation(data, requirements, draft):
     return data
 
 
-def call_model(task, payload, schema, *, max_tokens=10_000):
+def call_model(task, payload, schema, *, max_tokens=10_000, visitor_action=None):
     key = os.getenv('OPENROUTER_API_KEY', '')
     if not key or 'replace-with' in key:
         raise ReviewError('Live AI is not configured. Add your OpenRouter key to the local .env file, then restart the app.')
@@ -191,7 +200,7 @@ def call_model(task, payload, schema, *, max_tokens=10_000):
                           headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
     start = time.monotonic()
     try:
-        with _MODEL_REQUESTS.admit():
+        with _MODEL_REQUESTS.admit(visitor_action):
             opener = request.build_opener(NoRedirect(), request.HTTPSHandler(
                 context=ssl.create_default_context(cafile=certifi.where())))
             with opener.open(req, timeout=90) as response:
@@ -249,17 +258,18 @@ def call_model(task, payload, schema, *, max_tokens=10_000):
         raise ReviewError('The provider returned an unreadable response. Please retry.') from None
 
 
-def extract(instructions, draft):
+def extract(instructions, draft, *, visitor=None):
     check_inputs(instructions, draft)
     data, meta = call_model('Extract 1–25 atomic assessable requirements. Each source must be an exact '
                             'excerpt from the instructions. Preserve explicit weights in the requirement text. '
                             'Put each requirement on one line. Extract only explicit requirements; do not infer '
                             'conventions, extra depth, or additional deliverables.',
-                            {'instructions': instructions}, EXTRACTION)
+                            {'instructions': instructions}, EXTRACTION,
+                            visitor_action=(visitor, 'extract') if visitor is not None else None)
     return validate_requirements(data, instructions), meta
 
 
-def evaluate(instructions, draft, requirements):
+def evaluate(instructions, draft, requirements, *, visitor=None):
     check_inputs(instructions, draft)
     try:
         max_tokens = int(os.getenv('OPENROUTER_REVIEW_MAX_TOKENS') or REVIEW_OUTPUT_TOKEN_LIMIT)
@@ -291,5 +301,6 @@ def evaluate(instructions, draft, requirements):
                             'Do not repeat the rubric or draft in explanations. Cover every requirement.',
                             {'instructions': instructions, 'requirements': requirements,
                              'draft_paragraphs': [{'number': i, 'text': p} for i, p in enumerate(paragraphs(draft), 1)]},
-                            EVALUATION, max_tokens=max_tokens)
+                            EVALUATION, max_tokens=max_tokens,
+                            visitor_action=(visitor, 'review') if visitor is not None else None)
     return validate_evaluation(data, requirements, draft), meta

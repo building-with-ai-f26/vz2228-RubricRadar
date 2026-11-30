@@ -1,5 +1,7 @@
 # Intent.md — Optional PRD Draft (Build 1)
 
+**Build 3 resubmission — November 30.** The live signed-out browser payload showed no secret-key matches. The manual encrypted Supabase backup passed archive verification. The resubmission release adds three extraction starts and three review starts per visitor per rolling hour. All 64 Python and seven Node checks passed locally. The Build 3 log includes hosted PostHog evidence and the builder’s hours and spend. [Build 3 log](docs/index.html#build-3) · [Security audit](SECURITY.md)
+
 **Current checkpoint — November 22.** Rubric Radar is live on Streamlit Community Cloud. Public desktop startup, one synthetic guest review and the builder’s Google sign-in passed. Hosted archive save and reopen, classmate phone use, live replay masking and remaining audit checks are open. [Live app](https://rubricradar.streamlit.app/) · [Resume plan](Plan.md) · [Test evidence](tests/README.md#november-22--public-deployment-and-one-live-guest-review)
 
 **November 24 local follow-up.** A tester reported an output token limit error. The affected stage is unknown. The local extraction budget rose to 10,000 output tokens, and the draft review default and maximum rose to 50,000. All 63 deterministic Python tests passed. Live provider verification and deployment remain pending. [Test evidence](tests/README.md#november-24--draft-review-output-budget)

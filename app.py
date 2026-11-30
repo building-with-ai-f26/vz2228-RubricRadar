@@ -1,5 +1,7 @@
 """Streamlit review UI with guest mode and gated private-library integration."""
 from dotenv import load_dotenv
+from hashlib import blake2s
+from ipaddress import IPv6Address, ip_address
 from pathlib import Path
 import streamlit as st
 import library_ui as library
@@ -7,7 +9,7 @@ from feedback_ui import render_feedback
 from supabase_api import CloudError
 from sample_library import DEMO_INSTRUCTIONS, DEMO_DRAFT
 from radar import (extract, evaluate, confirmed_requirements, check_inputs, ReviewError,
-                   INSTRUCTION_LIMIT, DRAFT_LIMIT)
+                   VISITOR_ACTION_LIMIT, VISITOR_HASH_KEY, INSTRUCTION_LIMIT, DRAFT_LIMIT)
 
 load_dotenv()
 st.set_page_config(page_title='Rubric Radar', page_icon='📡', layout='centered')
@@ -48,6 +50,21 @@ def load_demo():
     st.session_state.consent = False
 
 
+def review_visitor():
+    owner = st.session_state.get('rr_owner')
+    if owner:
+        identity = 'account:' + owner
+    else:
+        try:
+            address = ip_address(st.context.ip_address)
+            if isinstance(address, IPv6Address) and address.ipv4_mapped:
+                address = address.ipv4_mapped
+            identity = 'guest:' + address.compressed
+        except ValueError:
+            identity = 'guest:unknown'
+    return blake2s(identity.encode(), key=VISITOR_HASH_KEY).digest()
+
+
 def review(route):
     project = library.work_context(route)
     readonly = library.locked() or bool(st.session_state.get('rr_sample'))
@@ -68,7 +85,7 @@ def review(route):
             check_inputs(instructions, draft)
             invalidate_inputs()
             with st.spinner('Extracting requirements…'):
-                originals, meta = extract(instructions, draft)
+                originals, meta = extract(instructions, draft, visitor=review_visitor())
             st.session_state.originals = originals
             st.session_state.requirement_text = '\n'.join(r['text'] for r in originals)
             st.session_state.extract_meta = meta
@@ -93,7 +110,8 @@ def review(route):
                 check_inputs(instructions, draft)
                 st.session_state.confirmed = confirmed_requirements(text, st.session_state.originals)
                 with st.spinner('Checking your draft against the requirements…'):
-                    result, meta = evaluate(instructions, draft, st.session_state.confirmed)
+                    result, meta = evaluate(instructions, draft, st.session_state.confirmed,
+                                            visitor=review_visitor())
                 st.session_state.result = result
                 st.session_state.review_meta = meta
                 library.record_result()
@@ -120,6 +138,8 @@ except CloudError as exc:
 with st.container(key='review_privacy'), st.expander('Privacy and review limits'):
     st.info('Paste text only. Layout, course materials, factual accuracy, and source validity are not verified. '
             'You remain responsible for your work and your course’s AI rules.')
+    st.caption(f'Each visitor can start up to {VISITOR_ACTION_LIMIT} extractions and '
+               f'{VISITOR_ACTION_LIMIT} draft reviews per hour.')
     st.caption('Guest text stays in this browser session’s server memory without archive writes. '
                'When enabled, private library saves explicitly store selected coursework in Supabase cloud storage. '
                'Clearing this session leaves saved records intact. Active-record deletion does not erase backups. '

@@ -51,6 +51,8 @@ class AppTests(unittest.TestCase):
         button(app, 'Confirm & review my draft').click().run()
         self.assertFalse(app.exception)
         self.assertIn('result', app.session_state)
+        self.assertIsInstance(extract.call_args.kwargs['visitor'], bytes)
+        self.assertEqual(extract.call_args.kwargs['visitor'], evaluate.call_args.kwargs['visitor'])
         app.text_area(key='requirement_text').input('Discuss risks.').run()
         self.assertNotIn('confirmed', app.session_state)
         self.assertNotIn('result', app.session_state)
