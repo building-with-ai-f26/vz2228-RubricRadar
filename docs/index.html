@@ -15,8 +15,6 @@
       --muted: #4b5563;
       --border: #e5e7eb;
       --accent: #1d63dc;
-      --tag-bg: #eff6ff;
-      --tag-text: #1e40af;
     }
     * { box-sizing: border-box; }
     body {
@@ -35,18 +33,6 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 28px;
       margin-bottom: 32px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: var(--tag-bg);
-      color: var(--tag-text);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
     }
     h1 {
       font-size: 36px;
@@ -101,25 +87,15 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 16px;
     }
-    .stat-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      background: var(--bg);
-    }
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .stat-value {
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 4px;
+    summary { cursor: pointer; }
+    details[open] > summary { margin-bottom: 12px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 480px) {
+      .container { padding: 28px 16px 48px; }
+      section { padding: 18px; }
     }
     .log-entry {
       border-top: 1px solid var(--border);
@@ -162,166 +138,92 @@
 </head>
 <body>
   <div class="container">
-    <!-- HERO / PRODUCT PITCH -->
     <header>
-      <span class="eyebrow">NYU Stern · Building with AI · Fall 2026</span>
       <h1>Rubric Radar</h1>
-      <p class="tagline">Know what’s missing. Understand what matters. Submit stronger work.</p>
-      <div class="cta-row">
-        <a class="btn" href="#live-demo">Project Status →</a>
-        <a class="btn btn-secondary" href="#prd">Read the Living PRD</a>
-        <a class="btn btn-secondary" href="#build-log">Weekly Build Log</a>
-      </div>
+      <p class="tagline">Check your MBA report against the assignment rubric and see what to revise first.</p>
+      <nav class="cta-row" aria-label="Product Page">
+        <a class="btn" href="https://rubricradar.streamlit.app/">Try the live app</a>
+        <a class="btn btn-secondary" href="#live-demo">Demo</a>
+        <a class="btn btn-secondary" href="#prd">Final PRD</a>
+        <a class="btn btn-secondary" href="#build-log">Build log</a>
+      </nav>
     </header>
 
-    <!-- DEMO / SCREENSHOT / VIDEO SHOWCASE -->
     <section id="live-demo">
-      <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
-      <p>
-        <strong>Current Status:</strong> Local MVP · PRD v2 documented November 15, 2026 · Last recorded checks: 20 Python tests and three analytics checks passed November 13<br />
-        <strong>Demo:</strong> Run locally with the README instructions. Multiple live reviews completed; the builder confirmed the compact summary, cards, and revised requirement checks work. Screenshots below document a successful synthetic review on November 8. Outside-user testing remains outstanding.
-      </p>
-      <p class="meta">
-        Builder-captured local prototype · November 8, 2026 · Synthetic example, not private coursework. The review identified the intentionally omitted success metric. API cost and elapsed time were not reported. Click either screenshot to view it at full size.
-      </p>
-      <div class="grid-2">
-        <figure style="margin:0">
-          <a href="images/prototype-review-summary.png"><img src="images/prototype-review-summary.png" alt="Local synthetic review showing three Met requirements, one Missing requirement, and a priority to add a success metric" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
-          <figcaption class="meta">Review summary and revision priority.</figcaption>
-        </figure>
-        <figure style="margin:0">
-          <a href="images/prototype-requirement-details.png"><img src="images/prototype-requirement-details.png" alt="Four requirement cards: customer segment, two reasons, and risk are Met; success metric is Missing" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
-          <figcaption class="meta">Requirement details with the omitted metric flagged.</figcaption>
-        </figure>
-      </div>
+      <h2>Demo</h2>
+      <p>Choose <strong>Continue as guest</strong>, then <strong>Load demo example</strong> to try a review with a sample rubric and draft. You can edit the extracted requirements before confirming the review.</p>
+      <p class="meta">The two-minute Build 5 video is pending.</p>
+      <details>
+        <summary>See screenshots from the November 8 prototype</summary>
+        <p class="meta">The review flagged a missing success metric in a synthetic draft.</p>
+        <div class="grid-2">
+          <figure style="margin:0">
+            <a href="images/prototype-review-summary.png"><img src="images/prototype-review-summary.png" alt="Local synthetic review showing three Met requirements, one Missing requirement, and a priority to add a success metric" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
+            <figcaption class="meta">Review summary and revision priority.</figcaption>
+          </figure>
+          <figure style="margin:0">
+            <a href="images/prototype-requirement-details.png"><img src="images/prototype-requirement-details.png" alt="Four requirement cards: customer segment, two reasons, and risk are Met; success metric is Missing" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
+            <figcaption class="meta">Requirement details with the omitted metric flagged.</figcaption>
+          </figure>
+        </div>
+      </details>
     </section>
 
-    <!-- LIVING PRD (Updated every week!) -->
     <section id="prd">
-      <h2>Living PRD (Product Requirements Document)</h2>
-      <p class="meta">PRD v3 · November 17, 2026. Local guest/sample and gated private-library UI implemented. Target: Streamlit Community Cloud + Supabase Auth/Postgres; actual database verification, deployment and outside-user validation remain outstanding.</p>
+      <h2>Final PRD</h2>
+      <p>MBA students need to check whether a written report addresses the assignment before they submit. Rubric Radar turns the rubric into an editable checklist, then links each finding to the requirement and available draft evidence.</p>
 
-      <h3>1. Target User & The Job to Be Done</h3>
-      <p><strong>Who is this for?</strong> MBA students reviewing written reports and project submissions. The builder can recruit 2–3 MBA classmates. Classmate archive feedback was reported November 15; structured usability sessions remain outstanding.</p>
-      <p><strong>The painful "Before" workflow:</strong> Hypothesis: students manually compare drafts with instructions or use general-purpose AI feedback, then struggle to verify findings and prioritize revisions.</p>
-      <p><strong>The "After" workflow with this product:</strong> Paste instructions and draft → Extract requirements → edit requirements and click Confirm &amp; review my draft → inspect evidence-backed feedback → act on up to three priorities. Revise externally and reassess.</p>
+      <h3>What you can do</h3>
+      <ol>
+        <li>Paste the assignment instructions and your draft. Give permission to send the text to the AI provider.</li>
+        <li>Extract the requirements, correct the list if needed, and confirm the review.</li>
+        <li>Inspect the evidence and use up to three linked priorities to revise in your own editor.</li>
+      </ol>
+      <p>The review covers explicit requirements in pasted text. Grades, assignment writing, file uploads, and automatic draft comparisons are outside scope.</p>
 
-      <p><strong>v1.1 frontend:</strong> Two primary buttons replace the previous three: extraction, then combined confirmation and review. Supporting privacy and review-limit details are expandable; sharing consent stays visible. Compact requirement cards use green (Met), amber (Partially Met), red (Missing), and blue (Needs Review), always with written labels and expandable evidence. This change does not establish measured usability improvement.</p>
+      <h3>Privacy and storage</h3>
+      <p>Guest reviews are session-only. With consent, the Streamlit server sends the rubric and draft to the AI provider through OpenRouter. Signed-in students can explicitly save projects and reviews in a private Supabase library. Hosted database ownership checks passed. Saving and reopening through the signed-in live app still need verification.</p>
+      <p>PostHog records pageviews and named clicks. The hosted guest replay masked rubric text, drafts, and feedback. Signed-in replay masking still needs verification.</p>
 
-      <h3>2. Scope & Explicit Non-Goals</h3>
-      <ul>
-        <li><strong>In Scope (Core Workflow):</strong> Text-only pre-submission review: requirement confirmation, Met / Partially Met / Missing / Needs Review findings, and priorities labeled Required fix or Optional enhancement. Reliability is not yet validated.</li>
-        <li><strong>Out of Scope #1:</strong> Writing or automatically rewriting assignments.</li>
-        <li><strong>Out of Scope #2:</strong> Official grades, grade predictions, or guarantees of completeness.</li>
-        <li><strong>Out of Scope #3:</strong> Slides, spreadsheets, LMS integrations, or collaboration features. An optional local class archive and Continue as guest entry are planned, not implemented. PDF input and automatic revision comparisons remain deferred.</li>
-      </ul>
+      <h3>What testing showed</h3>
+      <p>Prompt v1.3 improved from <strong>36/40 to 38/40</strong> on the same ten synthetic cases. One case still omitted a revision priority and another added stray labels during extraction. One MBA tester hit an output limit, which we raised. Another struggled to find saved feedback, so we added a project-level dropdown with named drafts. <a href="#build-4">See the scorecard and user feedback</a>.</p>
 
-      <h3>3. How It Works Under the Hood & Riskiest Assumption (Week 2+)</h3>
-      <p><strong>Riskiest Assumption:</strong> Evidence-backed feedback must help students revise more effectively than ChatGPT with a strong prompt. Incorrect judgments and unactionable advice could erase that value.</p>
-      <p><strong>Simple Architecture:</strong> Pasted text → server → LLM requirement extraction → student confirmation → LLM evaluation → validated feedback. Implemented locally in Python/Streamlit with OpenRouter; no accounts or database. Broad model quality is not yet validated.</p>
+      <h3>Cost and limits</h3>
+      <p>One hosted guest review cost <strong>$0.0071 in model inference</strong> and used 44.9 seconds of provider request time across extraction and review. The app limits each visitor to three extraction attempts and three review attempts per rolling hour. The builder confirmed a $5 OpenRouter key cap.</p>
 
-      <h3>Validation and Acceptance Criteria · PRD v2</h3>
-      <p>Proposed pilot: 2–3 MBA classmates using their assignments, compared with a consistent strong ChatGPT prompt. Targets are hypotheses: at least 90% explicit requirement recall before corrections; all displayed quotes match the draft; no major unsupported Met judgment in human review; at least two testers complete the flow unaided, make a useful revision, and prefer the product for a concrete reason. This small pilot cannot prove broad reliability or improved grades.</p>
-      <p>Every confirmed requirement receives one status and an explanation. Only explicit requirements are assessed; evidence is never invented. Mandatory gaps take priority over optional coaching. No overall grade is displayed. Assignment text must stay out of persistent application storage, logs, and analytics; provider data policies remain to be checked.</p>
-      <p>Check whether the draft addresses explicit requirements using the supplied instructions and draft. A heading alone is not an answer, but a relevant brief response can meet a requirement. Assess depth, rigor, structure, and formatting only when explicitly requested. Verification against course readings, lectures, case exhibits, or other course materials is out of scope; judgments needing unavailable context receive Needs Review. Required fixes identify demonstrated gaps in explicit requirements; inferred conventions such as email greetings are not mandatory. Omit generic ambiguity warnings and advice solely demanding extra depth. Recommendations guide students without writing replacement answers.</p>
-      <p>Record extraction errors before student corrections separately from evaluation errors against confirmed requirements. Useful revisions are stronger value evidence than preference alone. The approved prototype has provisional bounds of 12,000 instruction characters, 30,000 draft characters, and 25 requirements. The configurable initial model is DeepSeek V4.1 Flash via OpenRouter. One synthetic review returned three requirements (two Met, one Missing) and one recommendation, with $0.003135 reported inference cost and 10.84 seconds combined API duration. Broader quality and representative performance remain unvalidated.</p>
-      <h3>PRD v4 · Output quality</h3>
-      <p>When a draft supplies some of the content an explicit requirement asks for, mark it Partially Met, cite what is present, and name the gap. Surface at least one required fix when a confirmed requirement has a demonstrated mandatory gap. Plain text may leave some checks, such as slide font size, unresolved. The synthetic scorecard improved from 36/40 to 38/40. The candidate still missed a priority and returned stray status labels during extraction. <a href="#build-4">See the Build 4 evidence</a>.</p>
-
-      <h3>Build 2 Architecture, Analytics &amp; Recovery</h3>
-      <p><strong>Components and data flow:</strong> Streamlit in app.py holds session inputs and consent; radar.py validates inputs, sends two server-side OpenRouter requests (extraction, then confirmed review), and checks output structure and exact quotations before feedback. The key stays in the server environment. No accounts, database, or saved reviews. Each request times out after 90 seconds; a compatible provider is required by the privacy routing controls.</p>
-      <p><strong>Analytics acceptance:</strong> The shared docs/posthog.js records pageviews and fixed-name clicks with a surface label. Local events and initial masked replay were observed November 13; published-page ingestion and complete extraction-to-feedback replay remain pending. Inputs and replay text are masked; autocapture, console capture, and network-body capture are off. Clicks measure intent and do not establish review completion or model quality.</p>
-      <p><strong>Risk and next check:</strong> Valid JSON and matching quotes can still support an incorrect judgment. Run a fresh synthetic review with a deliberately omitted explicit requirement, compare findings with a human reference, measure cost/time, and inspect feedback masking. Broader evaluation and outside-user testing remain outstanding.</p>
-      <p><strong>Budget and recovery:</strong> Historical full-review costs span $0.003135–$0.01418914 across three recorded runs, with 10.84–77.30 seconds combined API time; these are limited observations, not budgets or end-to-end timings. Total spending cap, weekly time budget, subscription allocation, and PostHog billing remain unreported. Recoverable errors preserve session inputs; Git checkpoints support local code recovery. Provider spending controls and cloud rollback remain to be defined before public app deployment.</p>
-
-      <h3>Build 3 · Private Class / Project Archive</h3>
-      <p><strong>November 22 checkpoint.</strong> Rubric Radar is live with guest entry, Google sign-in, and a private archive. One hosted guest review and the builder’s Google sign-in passed. Earlier hosted Supabase checks verified token expiry and two-account isolation. <a href="https://rubricradar.streamlit.app/">Open the live app</a>.</p>
-      <p><strong>Historical batch 2 foundation, November 17.</strong> Auth/storage backend modules and SQL schema/security scripts are written, with no new dependencies. App UI remains session-only; cloud provisioning, schema execution, sign-in/library controls and deployment are pending. Mocked checks: 44 Python tests passed initially; 46 passed after correcting password-reset status handling and adding two regression tests. Three analytics checks and pip check passed. No model calls or live SQL/Auth tests. SECURITY.md records this limited evidence; it is not a completed audit.</p>
-      <p>The Beginner lane uses Streamlit Community Cloud for the app and Supabase Auth/Postgres for private Class → Project → Saved reviews. The hosted schema is installed and ownership isolation was verified with synthetic records.</p>
-      <p>Continue as guest keeps the existing review flow without coursework archive writes. Signed-in students explicitly save project instructions and immutable review snapshots; reopening makes no model calls. Context/account changes clear working coursework and consent. Confirmed deletion removes selected owned records and descendants. Disclose cloud storage and retention limits; no automatic comparisons or cross-project AI memory.</p>
-      <p>The app caps provider requests and concurrency per server process and renders feedback as plain text. The security audit, classmate phone workflow, hosted save and reopen, and live PostHog replay checks remain open. Phone pod testing is November 24.</p>
-
-      <h3>4. Unit Economics & Analytics Snapshot (Updated Weekly)</h3>
-      <div class="grid-2">
-        <div class="stat-box">
-          <div class="stat-label">OpenRouter Spend · Last 30 Days</div>
-          <div class="stat-value">$0.08 shown in dashboard</div>
-          <p class="meta">Builder screenshot supplied Nov 15; rounded account-level total, project attribution unreconciled. Earlier $0.02957 subtotal is not added again. Development used Plus; approximately $14.21 hypothetical API-equivalent value at supplied rates without cache discount, not paid spending. Build 2 session time: 0.67 hours through the stated cutoff below, including gaps.</p>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Est. Cost Per User Run</div>
-          <div class="stat-value">$0.01225–$0.01419</div>
-          <p class="meta">Two recorded builder runs; not a representative average. Original synthetic run: $0.003135.</p>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">User Evidence (Analytics from Build 2)</div>
-          <div class="stat-value">Builder testing completed</div>
-          <p class="meta">PostHog pageviews and clicks verified on both local surfaces Nov 13; replay verified for both local surfaces, with synthetic app inputs and text masked. Nov 15 screenshot adds today’s recording entry and an active recording indicator, plus masked text in the selected older replay. Outside-user testing remains pending.</p>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Sponsor Call (Week 6)</div>
-          <div class="stat-value">TBD</div>
-        </div>
-      </div>
+      <h3>Next checks</h3>
+      <p>Ask a student to find and reopen earlier feedback unaided. Check the full workflow on a phone and verify signed-in replay masking.</p>
     </section>
 
-    <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
     <section id="build-log">
-      <h2>Weekly Build Log</h2>
-      <p class="meta">Build on at least two separate days each week outside class, including the November 3 break. Push commits and log actual progress, failures, PRD changes, costs, and hours here. All build deadlines are noon, New York time.</p>
+      <h2>Build log</h2>
+      <p><a href="#build-5">Build 5 launch checklist</a> · <a href="#build-4">Build 4 scorecard</a> · <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar">Project repository</a></p>
 
-      <div class="log-entry">
+      <div class="log-entry" id="build-1">
         <h3>Build 1 · Intent.md & Throwaway Prototype (Due Nov 9)</h3>
-        <ul>
-          <li><strong>Nov 30 Build 3 audit evidence.</strong> The live signed-out app’s HTML, linked assets and initial session messages showed no secret-key matches before or after deployment. All 64 Python and seven Node checks passed locally, including the per-visitor model limit. The encrypted manual Supabase backup passed local archive verification. Release de228d7 displayed the new limit, and the PostHog screenshot was verified on the public Product Page.</li>
-          <li><strong>Nov 24–25 Build 4 evidence.</strong> Ten paired synthetic trials scored 36/40 before and 38/40 after a review prompt change. Two user reports prompted fixes for a token-limit error and hard-to-find saved reviews. The second user tested on the builder’s laptop while signed in with the builder’s account. Release 8ddfea7 passed 63 Python and seven Node checks locally. The public app reopened a sample review and completed one synthetic guest review with masked replay. The builder reported three hours of work across the week. <a href="#build-4">See the Build 4 scorecard</a>.</li>
-          <li><strong>Nov 24 model output budgets.</strong> A tester reported an output token limit error. The affected stage is unknown. The local extraction budget rose to 10,000 tokens, and the draft review default and maximum rose to 50,000. Focused tests reproduced the old budgets. The release preflight passed all 63 Python tests and seven Node tests. Live provider verification and deployment remained pending at this checkpoint. See tests/README.md.</li>
-          <li><strong>Nov 22 evidence review.</strong> The deployed app passed a public desktop startup check, one synthetic guest review, and the builder’s Google sign-in after an OAuth origin fix. Model accuracy beyond the recorded examples, a classmate phone walkthrough, live archive saves, and live replay masking remain open. The Python and Node suites were not rerun for this checkpoint.</li>
-          <li><strong>Nov 19 release audit.</strong> Hosted token expiry and the fixed-feedback archive workflow passed. Local guards, plain text feedback and analytics labeling passed 63 Python and seven Node tests. No new inference calls. Provider settings, retention, public deployment, phone and live replay checks remain pending.</li>
-          <li><strong>Nov 19 earlier evidence review.</strong> Both Google sign-ins and sign-outs, hosted SQL-role checks, anonymous access refusals and direct two-account isolation passed. The refused-write screenshot and test details are saved in the repository. On the new Mac, 61 mocked Python and seven Node checks passed. No new inference calls. Expired-token and full saved-review checks, the release audit, phone and live replay checks, and public app deployment remain pending.</li>
-          <li><strong>Nov 18 Google configuration:</strong> Replaced email/password forms with an official Google popup button and nonce-bound Supabase exchange. Hosted schema installation succeeded; Google provider enabled, Email disabled, local origins and one NYU test user configured. Local settings saved with archive gate false. Python recovery suite: 61 passed after one recorded AppTest timeout; seven Node checks passed (four analytics + three Google protocol). Builder requested finishing configuration without further/live testing. Google browser flow, SQL/two-account proof, phone/replay and deployment remain pending. No new model calls, commit/push or public app deployment. Full evidence in tests/README.md.</li>
-          <li><strong>Nov 17 checkpoint review:</strong> Reviewed this Build 1 evidence before staging the complete Build 3 checkpoint at the builder’s request. Consolidated Plan.md resume steps and preserved all automated/manual failures and recovery. No new application/analytics suites or model calls; prior 61 Python / four analytics passes remain the latest evidence. Limited credential scan found zero matches across 30 candidate files; not a full audit. Supabase setup/actual isolation, full audit, phone/live replay, broader model/outside-user validation and public app deployment remain pending. Git publication and Pages deployment require separate verification.</li>
-          <li><strong>Nov 17 Impeccable refinement:</strong> Installed skill v4.9.2; applied polish guidance to existing aesthetics. Initial/final Python suites both passed 61 tests (5.930 / 5.543 seconds). Source contrast check passed 12 pairs (minimum 5.33:1); desktop and 400px/768px emulated views inspected. Corrected toolbar/header overlap and tall mobile metric stacking. Native autocomplete warnings remain; no automatic detector, full accessibility/security audit, live replay or real-phone proof. Supabase/security, broader model/outside-user evaluation and deployment remain pending. Full failures/recovery/limits in tests/README.md.</li>
-          <li><strong>Nov 17 class colors:</strong> Stable class accents/tints now carry through projects/review context; three synthetic sample classes demonstrate the palette. Existing 61 Python tests passed (5.629 seconds); Chrome checked class colors and the matching Marketing project. No analytics-suite rerun, model call or new live privacy/security proof. Builder accepted the preceding minimal layout; these colors await builder feedback. Supabase setup, full audit, broader model/outside-user tests and deployment remain pending.</li>
-          <li><strong>Nov 17 design verification:</strong> Minimal Home/classes pass: neutral light default, one blue accent, compact top bar, no sidebar, quiet secondary links and class/project cards. All 61 existing Python tests passed (5.711 seconds); Chrome Home/My classes screenshots visually checked. No analytics-suite rerun, model call, phone/dark-mode/keyboard or live replay check. Builder earlier confirmed the demo button worked, not the new design. Supabase verification, full audit, outside-user/model evaluation and deployment remain pending; evidence in tests/README.md.</li>
-          <li><strong>Nov 17 batch 3 evidence:</strong> Staged mocked Python runs passed 46, 57, 60 and finally 61 tests as UI/demo coverage was added. Four analytics tests passed before/after the demo mapping. Native Chrome verified Home → sample class → project → saved feedback and the demo-fill button (291 instruction / 525 draft characters, consent unchecked). A stale imported-module error during hot reload recovered after restarting Streamlit. No model calls, real Supabase tests, outside-user validation or new replay inspection. Full audit/database proof, phone testing, broad model evaluation and deployment remain pending; tests/README.md records all results.</li>
-          <li><strong>Nov 17 batch 2 evidence:</strong> 44 mocked Python tests passed initially; after a source-review correction to password-reset outcome reporting, 46 passed including two regression tests. Three analytics checks and pip check passed. No live SQL/Auth/model/browser tests. Unexecuted migration/security scripts and isolated auth/archive modules are prepared, not connected to the UI. Public app, actual two-account isolation, full audit and outside-user/model-quality evaluation remain pending. Details and limitations in tests/README.md.</li>
-          <li><strong>Nov 17 current evidence and Build 3 planning:</strong> Local synthetic workflow on HEAD 1d34206 produced 19 requirements: 11 Met, 3 Partially Met, 5 Missing, 0 Needs Review; three priorities addressed intended omissions. Review-button activation, full evidence/replay and operational metadata were not inspected; cost/time unreported. One agent-observed workflow, not a scored accuracy or outside-user test. Batch 1 adds documentation only; no app/analytics suites or model calls rerun. Public deployment, full security audit/two-account proof, broader model evaluation and outside-user testing remain pending. See tests/README.md.</li>
-          <li><strong>Nov 15 resumed evidence:</strong> Builder completed a live review, reported $0.00508071 / 38.39 seconds and confirmed it worked. PostHog screenshot shows today’s recording, one active recording, and masked text in the selected older replay. Updated Build 2 elapsed session time: 76.546 minutes (1.28 hours) through November 15, 12:23:48.017 p.m. America/New_York, across three non-overlapping recorded windows. Includes gaps and agent activity; not verified active builder effort. Excludes the break between the two November 15 sessions and work after the cutoff. Supersedes the earlier 0.67-hour snapshot; the historical approximately two-hour Build 1 estimate is separate. Application suites were not rerun; outside-user validation remains outstanding. Builder subsequently confirmed published-page analytics and complete masked feedback replay; see Build 2 below.</li>
-          <li><strong>Earlier Nov 15 pre-commit evidence review (before resumed testing):</strong> Reviewed Build 1 status before staging this documentation checkpoint. Static documentation checks passed throughout this session, including recorded assertion failure/recovery; application and analytics suites were not rerun. Outside-user validation and the full evaluation remain outstanding. The builder deferred the fresh synthetic review, per-review cost measurement, and full replay check until the next session.</li>
-          <li><strong>Nov 15 cost evidence:</strong> Recorded builder-supplied OpenRouter account screenshot and Plus confirmation, plus local development token counts and an explicitly hypothetical API-equivalent estimate. This does not add model-quality evaluation or complete the missing full-workflow/replay checks.</li>
-          <li><strong>Nov 15 reflection/time evidence:</strong> Recorded builder reflection answers with separate clarifications and calculated elapsed windows from the two requested session logs. This adds reflection and session-timing evidence, not application, model-quality, or observed usability validation.</li>
-          <li><strong>Nov 15 scope reconciliation:</strong> Documentation now separates current session-only restrictions from planned local archive saves and aligns uncertainty wording with the implemented prompt. No app, analytics-suite, live-model, or new observed user-test evidence was collected; existing Build 1 limitations remain.</li>
-          <li><strong>Nov 15 discovery note:</strong> Builder reported classmate feedback requesting a class/professor archive. Guest and archive functionality are planned only; no new observed usability results or model-quality evidence were collected.</li>
-          <li><strong>Nov 15 evidence maintenance:</strong> PRD v2 aligns current documentation with the implemented app and analytics. No new model, application-suite, browser, or outside-user evidence was collected for this documentation revision; Build 1 evidence and its outstanding items remain as recorded below.</li>
-          <li><strong>Nov 13 evidence maintenance:</strong> Build 1 outcomes below remain historical. The unchanged review logic passes all 20 Python tests with Build 2 analytics installed; three analytics checks also pass. PostHog received local pageviews and clicks; replay covers both local surfaces with synthetic app inputs/text masked. No new model evaluation was run; broad model quality and outside-user testing remain outstanding.</li>
-          <li><strong>Nov 8 evidence:</strong> Builder screenshots document a synthetic review: 4 requirements, 3 Met, 1 Missing, and one required fix for the omitted success metric. Screenshot evidence is now embedded above. Cost and elapsed time were unreported. Local server readiness was verified after restart; a sandboxed health request failed, then an approved request returned ok. GitHub Pages was verified reachable and matching the pre-update page; the screenshot assets and embeds are included in this delivery update. Application tests were not rerun; the latest recorded suite remains 20 passes on Nov 4. This is builder evidence, not outside-user validation.</li>
-          <li><strong>PRD v1.1 update (Nov 4):</strong> Combined confirmation and review into one action after extraction; moved supporting disclosures into an expander; added status colors to compact requirement cards with written labels. All 20 deterministic tests pass, including edited requirements, consent gating, empty-requirement rejection, input invalidation, and provider-error recovery. No agent-run billable live calls were made for this revision; usage/cost and elapsed time for the latest builder test were not supplied. Builder tested the revised local app and reported that the simpler flow worked well and the card colors worked well. Systematic light/dark-theme checks and outside-user validation remain outstanding; reduced completion time has not been measured.</li>
-          <li><strong>Nov 4 test failures and recovery:</strong> The first automated run had 19 passes and one failure caused by a mocked report referencing a requirement removed by the test input. Correcting that fixture produced 20 passes. The first local server launch was blocked by sandbox permissions and the builder could not open the app; after execution approval, Streamlit started, an approved health request returned ok, and the builder successfully tested the flow and colors. Detailed outcomes are in tests/README.md. No assignment text is retained.</li>
-          <li><strong>Evidence maintenance:</strong> Before every commit, check this Build 1 status and record every new automated, live, and manual test outcome, including failures and recovery. Keep Intent.md and PRD.md current while labeling historical checkpoints. See the dated entries for each verification run.</li>
-          <li><strong>What shipped (updated Nov 3):</strong> Local Streamlit workflow with editable requirement confirmation, evidence-checked feedback, a review summary, compact cards, and expandable details. At that checkpoint, all 18 deterministic tests passed, up from 12; the Nov 4 count is 20. Changes pushed in <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/commit/e69f770">e69f770</a>. Public app deployment is not verified.</li>
-          <li><strong>Live and manual checks:</strong> Original synthetic smoke check plus two successful builder reviews with recorded usage: technology trends (77.30 seconds combined API time, $0.01418914) and a project-update email (55.22 seconds, $0.012247078; 5 Met, 1 Partially Met). Builder confirmed the cards and summary worked, then confirmed a subsequent run worked with prompt v1.2; that final run's usage was not supplied. These checks do not establish broad model accuracy. No assignment text is retained in this log.</li>
-          <li><strong>What failed and how it changed the product:</strong> Source matching rejected formatting differences; now whitespace differences are tolerated and original excerpts retained. Reviews hit the initial 7,000-token budget. At the Build 1 checkpoint, the configurable review default rose to 16,000. Safe diagnostics distinguish token limits and other incomplete responses. The server needed restarting to load backend changes. Inferred email conventions were overclassified as required fixes; v1.2 focuses on explicit requirement coverage and removes ambiguity notes. Depth is assessed only when explicitly requested.</li>
-          <li><strong>Things learned with AI:</strong> Requirement coverage must remain separate from invented expectations. Mocked tests check contracts and UI behavior; live builder checks reveal feedback quality and usability issues. High token usage is observed, but reasoning-token consumption is not yet confirmed. Terminus completion is not recorded.</li>
-          <li><strong>Cost and time:</strong> Builder reports approximately 2 hours for this session. Coding agent: Codex through a ChatGPT Plus subscription; no project-specific subscription allocation or separate agent charge reported. Two recorded Nov 3 runs total $0.026436218; including the original $0.003135 smoke check, recorded API costs total $0.029571218. Failed requests, the final confirmation run, and other unrecorded usage are excluded; this is not a full spending total.</li>
-          <li><strong>Original Build 1 checkpoint:</strong> Outside-classmate testing, the ten-case evaluation, full cost reconciliation and public app deployment were still open. GitHub Pages publication and the local interface had been verified. Later release and evaluation results are recorded above and in the Build 4 log.</li>
-        </ul>
+        <p>The local prototype extracted requirements, let students edit the checklist, and returned draft feedback with evidence and revision priorities. The November 8 example flagged a missing success metric.</p>
+        <details>
+          <summary>Read Build 1 evidence</summary>
+          <ul>
+            <li><strong>Nov 8 evidence:</strong> Builder screenshots document a synthetic review: 4 requirements, 3 Met, 1 Missing, and one required fix for the omitted success metric. See the <a href="#live-demo">prototype screenshots</a>. Cost and elapsed time were unreported. Local server readiness was verified after restart; a sandboxed health request failed, then an approved request returned ok. GitHub Pages was verified reachable and matching the pre-update page; the screenshot assets and embeds are included in this delivery update. Application tests were not rerun; the latest recorded suite remains 20 passes on Nov 4. This is builder evidence, not outside-user validation.</li>
+            <li><strong>PRD v1.1 update (Nov 4):</strong> Combined confirmation and review into one action after extraction; moved supporting disclosures into an expander; added status colors to compact requirement cards with written labels. All 20 deterministic tests pass, including edited requirements, consent gating, empty-requirement rejection, input invalidation, and provider-error recovery. No agent-run billable live calls were made for this revision; usage/cost and elapsed time for the latest builder test were not supplied. Builder tested the revised local app and reported that the simpler flow worked well and the card colors worked well. Systematic light/dark-theme checks and outside-user validation remain outstanding; reduced completion time has not been measured.</li>
+            <li><strong>Nov 4 test failures and recovery:</strong> The first automated run had 19 passes and one failure caused by a mocked report referencing a requirement removed by the test input. Correcting that fixture produced 20 passes. The first local server launch was blocked by sandbox permissions and the builder could not open the app; after execution approval, Streamlit started, an approved health request returned ok, and the builder successfully tested the flow and colors. Detailed outcomes are in tests/README.md. No assignment text is retained.</li>
+            <li><strong>Evidence maintenance:</strong> Before every commit, review the Build 1 status and record new test outcomes, including failures and recovery. See the <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/blob/main/tests/README.md">verification log</a> for dated results.</li>
+            <li><strong>What shipped (updated Nov 3):</strong> Local Streamlit workflow with editable requirement confirmation, evidence-checked feedback, a review summary, compact cards, and expandable details. At that checkpoint, all 18 deterministic tests passed, up from 12; the Nov 4 count is 20. Changes pushed in <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/commit/e69f770">e69f770</a>. Public app deployment is not verified.</li>
+            <li><strong>Live and manual checks:</strong> Original synthetic smoke check plus two successful builder reviews with recorded usage: technology trends (77.30 seconds combined API time, $0.01418914) and a project-update email (55.22 seconds, $0.012247078; 5 Met, 1 Partially Met). Builder confirmed the cards and summary worked, then confirmed a subsequent run worked with prompt v1.2; that final run's usage was not supplied. These checks do not establish broad model accuracy. No assignment text is retained in this log.</li>
+            <li><strong>What failed and how it changed the product:</strong> Source matching rejected formatting differences; now whitespace differences are tolerated and original excerpts retained. Reviews hit the initial 7,000-token budget. At the Build 1 checkpoint, the configurable review default rose to 16,000. Safe diagnostics distinguish token limits and other incomplete responses. The server needed restarting to load backend changes. Inferred email conventions were overclassified as required fixes; v1.2 focuses on explicit requirement coverage and removes ambiguity notes. Depth is assessed only when explicitly requested.</li>
+            <li><strong>Things learned with AI:</strong> Requirement coverage must remain separate from invented expectations. Mocked tests check contracts and UI behavior; live builder checks reveal feedback quality and usability issues. High token usage is observed, but reasoning-token consumption is not yet confirmed. Terminus completion is not recorded.</li>
+            <li><strong>Cost and time:</strong> Builder reports approximately 2 hours for this session. Coding agent: Codex through a ChatGPT Plus subscription; no project-specific subscription allocation or separate agent charge reported. Two recorded Nov 3 runs total $0.026436218; including the original $0.003135 smoke check, recorded API costs total $0.029571218. Failed requests, the final confirmation run, and other unrecorded usage are excluded; this is not a full spending total.</li>
+            <li><strong>Original Build 1 checkpoint:</strong> Outside-classmate testing, the ten-case evaluation, full cost reconciliation and public app deployment were still open. GitHub Pages publication and the local interface had been verified. See <a href="#build-3">Build 3 for public deployment</a> and <a href="#build-4">Build 4 for the evaluation and user testing</a>.</li>
+          </ul>
+        </details>
       </div>
-
-      <figure style="margin:1rem 0">
-        <a href="images/posthog-session-replay-2026-11-15.png"><img src="images/posthog-session-replay-2026-11-15.png" alt="PostHog shows today’s session from 11 minutes ago, an older session, one recently active recording, and masked text in the selected older local app replay" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
-        <figcaption class="meta">Builder screenshot · Nov 15, 12:12 p.m. Today’s replay is listed alongside an older selected replay. Visible app text is masked. The still image does not verify today’s full feedback replay or event properties.</figcaption>
-      </figure>
-      <figure style="margin:1rem 0">
-        <a href="images/posthog-events-2026-11-15.jpg"><img src="images/posthog-events-2026-11-15.jpg" alt="PostHog Activity events showing two ui_clicked events and one Pageview from the local Rubric Radar app" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
-        <figcaption class="meta">Agent-captured PostHog Activity · November 15. One Pageview and two ui_clicked events received from the local app; recording links appear on click rows. Events screenshot for Build 2 submission.</figcaption>
-      </figure>
-      <div class="log-entry">
+      <div class="log-entry" id="build-2">
         <h3>Build 2 · Smallest Local Version & PostHog (Due Nov 16)</h3>
         <ul>
           <li><strong>Nov 15 Activity/events evidence:</strong> Agent captured PostHog Activity → Events in the sixth Chrome tab on November 15. Last-hour list showed three local-app events at http://127.0.0.1:8501/: one Pageview and two ui_clicked, with recording links on the click rows. This verifies received local-app events; it does not inspect event properties or independently verify public-page traffic. Public-page analytics and complete feedback replay remain builder-confirmed complete. The events screenshot is ready to attach to the Build 2 submission.</li>
           <li><strong>Builder completion confirmation, Nov 15:</strong> Builder confirmation, November 15: published Product Page analytics and today’s complete replay through feedback/masking are completed. These are builder-reported checks; the agent did not independently replay today’s session or inspect public-page event properties in this step. The still screenshot remains evidence of session activity and the displayed masked replay.</li>
-          <li><strong>Actual submission requirements verified:</strong> Current Icerynk Build 2 brief verified November 15: working real AI/API action shown on the Product Page; PostHog pageviews/clicks/replay on page and app; PRD v2 covering biggest risk, test, architecture and cost/run; AGENTS.md setup/structure; two outside-class commit dates and updated progress/lessons/problems/costs/hours. Submission is Product Page link, repo link, and a PostHog screenshot showing events; bring the running laptop app to pod testing. Weekly budgets, account-setting confirmation and pod names/sign-off are optional project follow-ups, not stated Build 2 submission requirements. Learn with AI is explicitly ungraded; a documented synthetic reference test is useful quality work, not an additional stated Build 2 requirement. <a href="https://www.icerynk.com/content/build-2-plan-md-smallest-version-live?course=fa26-tech-gb-2160-dm2-f2">Current assignment brief</a>. Prior pending items below are historical; the events screenshot is now captured above and ready to submit.</li>
+          <li><strong>Actual submission requirements verified:</strong> Current Icerynk Build 2 brief verified November 15: working real AI/API action shown on the Product Page; PostHog pageviews/clicks/replay on page and app; PRD v2 covering biggest risk, test, architecture and cost/run; AGENTS.md setup/structure; two outside-class commit dates and updated progress/lessons/problems/costs/hours. Submission is Product Page link, repo link, and a PostHog screenshot showing events; bring the running laptop app to pod testing. Weekly budgets, account-setting confirmation and pod names/sign-off are optional project follow-ups, not stated Build 2 submission requirements. Learn with AI is explicitly ungraded; a documented synthetic reference test is useful quality work, not an additional stated Build 2 requirement. <a href="https://www.icerynk.com/content/build-2-plan-md-smallest-version-live?course=fa26-tech-gb-2160-dm2-f2">Current assignment brief</a>. Prior pending items below are historical; the events screenshot below was ready to submit.</li>
           <li><strong>Nov 15 resumed testing:</strong> November 15 builder review completed: extraction 18.70 seconds / $0.00229428; evaluation 19.69 seconds / $0.00278643; total 38.39 seconds / $0.00508071, model deepseek/deepseek-v4.1-flash, prompt v1.2. Builder confirmed the feedback worked. This is one builder assessment, not independent accuracy validation; reference expectations and findings were not supplied. The supplied PostHog screenshot shows today’s replay entry (11 minutes ago), an older entry (2 days ago), and one recently active recording. The selected older replay visibly masks app text. Today’s recording is present; complete playback through today’s feedback and event properties are not established by this still image. Published-page analytics verification remains pending.</li>
           <li><strong>Updated session time:</strong> Updated Build 2 elapsed session time: 76.546 minutes (1.28 hours) through November 15, 12:23:48.017 p.m. America/New_York, across three non-overlapping recorded windows. Includes gaps and agent activity; not verified active builder effort. Excludes the break between the two November 15 sessions and work after the cutoff. Supersedes the earlier 0.67-hour snapshot; the historical approximately two-hour Build 1 estimate is separate.</li>
           <li><strong>Nov 13 progress:</strong> Added shared PostHog browser instrumentation to the Product Page and local Streamlit app, plus project structure/setup in AGENTS.md. PostHog received pageviews and named clicks from both local surfaces; replay displayed both local surfaces, with synthetic app input values and rendered text masked as asterisks. Checkpoint committed as <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/commit/698d2ee">698d2ee</a>; prepared for GitHub publishing. Live Product Page analytics verification remains pending.</li>
@@ -339,6 +241,27 @@
           <li><strong>Historical pending checklist, superseded by builder confirmation above:</strong> Reference-based synthetic quality check, complete feedback replay verification, published-page analytics verification. Fresh builder review/cost measurement is recorded above. The November 13 analytics commits and this November 15 documentation checkpoint record work on two Build 2 dates; remote publication still needs verification. Builder budgets and account-level privacy/spending settings remain unconfirmed.</li>
           <li><strong>Cost &amp; time (Nov 13):</strong> Timestamped verification/checkpoint work spans 09:35–09:43 a.m. New York time: at least 8 minutes (0.13 hours), covering automated checks, browser verification, evidence updates, and the checkpoint commit. This is a partial observed window, not total builder hours; earlier setup and final publishing are excluded and total builder hours remain unreported. No model calls were made in this analytics step ($0 new inference cost). PostHog billing and ChatGPT Plus subscription allocation are unreported. Historical recorded inference spending remains $0.029571218, a partial total.</li>
         </ul>
+        <details>
+          <summary>Read additional Build 2 checkpoints</summary>
+          <ul>
+            <li><strong>Nov 15 resumed evidence:</strong> Builder completed a live review, reported $0.00508071 / 38.39 seconds and confirmed it worked. PostHog screenshot shows today’s recording, one active recording, and masked text in the selected older replay. Updated Build 2 elapsed session time: 76.546 minutes (1.28 hours) through November 15, 12:23:48.017 p.m. America/New_York, across three non-overlapping recorded windows. Includes gaps and agent activity; not verified active builder effort. Excludes the break between the two November 15 sessions and work after the cutoff. Supersedes the earlier 0.67-hour snapshot; the historical approximately two-hour Build 1 estimate is separate. Application suites were not rerun; outside-user validation remains outstanding. Builder subsequently confirmed published-page analytics and complete masked feedback replay; see the builder confirmation in this build.</li>
+            <li><strong>Earlier Nov 15 pre-commit evidence review (before resumed testing):</strong> Reviewed Build 1 status before staging this documentation checkpoint. Static documentation checks passed throughout this session, including recorded assertion failure/recovery; application and analytics suites were not rerun. Outside-user validation and the full evaluation remain outstanding. The builder deferred the fresh synthetic review, per-review cost measurement, and full replay check until the next session.</li>
+            <li><strong>Nov 15 cost evidence:</strong> Recorded builder-supplied OpenRouter account screenshot and Plus confirmation, plus local development token counts and an explicitly hypothetical API-equivalent estimate. This does not add model-quality evaluation or complete the missing full-workflow/replay checks.</li>
+            <li><strong>Nov 15 reflection/time evidence:</strong> Recorded builder reflection answers with separate clarifications and calculated elapsed windows from the two requested session logs. This adds reflection and session-timing evidence, not application, model-quality, or observed usability validation.</li>
+            <li><strong>Nov 15 scope reconciliation:</strong> Documentation now separates current session-only restrictions from planned local archive saves and aligns uncertainty wording with the implemented prompt. No app, analytics-suite, live-model, or new observed user-test evidence was collected; existing Build 1 limitations remain.</li>
+            <li><strong>Nov 15 discovery note:</strong> Builder reported classmate feedback requesting a class/professor archive. Guest and archive functionality are planned only; no new observed usability results or model-quality evidence were collected.</li>
+            <li><strong>Nov 15 evidence maintenance:</strong> PRD v2 aligns current documentation with the implemented app and analytics. No new model, application-suite, browser, or outside-user evidence was collected for this documentation revision; Build 1 evidence and its outstanding items remain as recorded below.</li>
+            <li><strong>Nov 13 evidence maintenance:</strong> Build 1 outcomes were already historical at this checkpoint. The unchanged review logic passes all 20 Python tests with Build 2 analytics installed; three analytics checks also pass. PostHog received local pageviews and clicks; replay covers both local surfaces with synthetic app inputs/text masked. No new model evaluation was run; broad model quality and outside-user testing remain outstanding.</li>
+          </ul>
+        </details>
+        <figure style="margin:1rem 0">
+          <a href="images/posthog-session-replay-2026-11-15.png"><img src="images/posthog-session-replay-2026-11-15.png" alt="PostHog shows today’s session from 11 minutes ago, an older session, one recently active recording, and masked text in the selected older local app replay" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
+          <figcaption class="meta">Builder screenshot · Nov 15, 12:12 p.m. Today’s replay is listed alongside an older selected replay. Visible app text is masked. The still image does not verify today’s full feedback replay or event properties.</figcaption>
+        </figure>
+        <figure style="margin:1rem 0">
+          <a href="images/posthog-events-2026-11-15.jpg"><img src="images/posthog-events-2026-11-15.jpg" alt="PostHog Activity events showing two ui_clicked events and one Pageview from the local Rubric Radar app" style="display:block;width:100%;height:auto;border-radius:8px" /></a>
+          <figcaption class="meta">Agent-captured PostHog Activity · November 15. One Pageview and two ui_clicked events received from the local app; recording links appear on click rows. Events screenshot for Build 2 submission.</figcaption>
+        </figure>
       </div>
 
       <div class="log-entry">
@@ -366,6 +289,22 @@
           <a href="images/posthog-live-events-2026-11-30.png"><img src="images/posthog-live-events-2026-11-30.png" alt="PostHog Activity filtered to ui_clicked events with action confirm_review, showing two results from rubricradar.streamlit.app" width="1142" height="1372" loading="lazy" style="display:block;width:100%;max-width:620px;height:auto;border-radius:8px" /></a>
           <figcaption class="meta">PostHog Activity captured November 30. Two confirmation clicks came from the hosted Rubric Radar app. The Person column is hidden.</figcaption>
         </figure>
+        <details>
+          <summary>Read additional Build 3 checkpoints</summary>
+          <ul>
+            <li><strong>Nov 30 Build 3 audit evidence.</strong> The live signed-out app’s HTML, linked assets and initial session messages showed no secret-key matches before or after deployment. All 64 Python and seven Node checks passed locally, including the per-visitor model limit. The encrypted manual Supabase backup passed local archive verification. Release de228d7 displayed the new limit, and the PostHog screenshot was verified on the public Product Page.</li>
+            <li><strong>Nov 22 evidence review.</strong> The deployed app passed a public desktop startup check, one synthetic guest review, and the builder’s Google sign-in after an OAuth origin fix. Model accuracy beyond the recorded examples, a classmate phone walkthrough, live archive saves, and live replay masking remain open. The Python and Node suites were not rerun for this checkpoint.</li>
+            <li><strong>Nov 19 release audit.</strong> Hosted token expiry and the fixed-feedback archive workflow passed. Local guards, plain text feedback and analytics labeling passed 63 Python and seven Node tests. No new inference calls. Provider settings, retention, public deployment, phone and live replay checks remain pending.</li>
+            <li><strong>Nov 19 earlier evidence review.</strong> Both Google sign-ins and sign-outs, hosted SQL-role checks, anonymous access refusals and direct two-account isolation passed. The refused-write screenshot and test details are saved in the repository. On the new Mac, 61 mocked Python and seven Node checks passed. No new inference calls. Expired-token and full saved-review checks, the release audit, phone and live replay checks, and public app deployment remain pending.</li>
+            <li><strong>Nov 17 checkpoint review:</strong> Reviewed this Build 1 evidence before staging the complete Build 3 checkpoint at the builder’s request. Consolidated Plan.md resume steps and preserved all automated/manual failures and recovery. No new application/analytics suites or model calls; prior 61 Python / four analytics passes remain the latest evidence. Limited credential scan found zero matches across 30 candidate files; not a full audit. Supabase setup/actual isolation, full audit, phone/live replay, broader model/outside-user validation and public app deployment remain pending. Git publication and Pages deployment require separate verification.</li>
+            <li><strong>Nov 17 Impeccable refinement:</strong> Installed skill v4.9.2; applied polish guidance to existing aesthetics. Initial/final Python suites both passed 61 tests (5.930 / 5.543 seconds). Source contrast check passed 12 pairs (minimum 5.33:1); desktop and 400px/768px emulated views inspected. Corrected toolbar/header overlap and tall mobile metric stacking. Native autocomplete warnings remain; no automatic detector, full accessibility/security audit, live replay or real-phone proof. Supabase/security, broader model/outside-user evaluation and deployment remain pending. Full failures/recovery/limits in tests/README.md.</li>
+            <li><strong>Nov 17 class colors:</strong> Stable class accents/tints now carry through projects/review context; three synthetic sample classes demonstrate the palette. Existing 61 Python tests passed (5.629 seconds); Chrome checked class colors and the matching Marketing project. No analytics-suite rerun, model call or new live privacy/security proof. Builder accepted the preceding minimal layout; these colors await builder feedback. Supabase setup, full audit, broader model/outside-user tests and deployment remain pending.</li>
+            <li><strong>Nov 17 design verification:</strong> Minimal Home/classes pass: neutral light default, one blue accent, compact top bar, no sidebar, quiet secondary links and class/project cards. All 61 existing Python tests passed (5.711 seconds); Chrome Home/My classes screenshots visually checked. No analytics-suite rerun, model call, phone/dark-mode/keyboard or live replay check. Builder earlier confirmed the demo button worked, not the new design. Supabase verification, full audit, outside-user/model evaluation and deployment remain pending; evidence in tests/README.md.</li>
+            <li><strong>Nov 17 batch 3 evidence:</strong> Staged mocked Python runs passed 46, 57, 60 and finally 61 tests as UI/demo coverage was added. Four analytics tests passed before/after the demo mapping. Native Chrome verified Home → sample class → project → saved feedback and the demo-fill button (291 instruction / 525 draft characters, consent unchecked). A stale imported-module error during hot reload recovered after restarting Streamlit. No model calls, real Supabase tests, outside-user validation or new replay inspection. Full audit/database proof, phone testing, broad model evaluation and deployment remain pending; tests/README.md records all results.</li>
+            <li><strong>Nov 17 batch 2 evidence:</strong> 44 mocked Python tests passed initially; after a source-review correction to password-reset outcome reporting, 46 passed including two regression tests. Three analytics checks and pip check passed. No live SQL/Auth/model/browser tests. Unexecuted migration/security scripts and isolated auth/archive modules are prepared, not connected to the UI. Public app, actual two-account isolation, full audit and outside-user/model-quality evaluation remain pending. Details and limitations in tests/README.md.</li>
+            <li><strong>Nov 17 current evidence and Build 3 planning:</strong> Local synthetic workflow on HEAD 1d34206 produced 19 requirements: 11 Met, 3 Partially Met, 5 Missing, 0 Needs Review; three priorities addressed intended omissions. Review-button activation, full evidence/replay and operational metadata were not inspected; cost/time unreported. One agent-observed workflow, not a scored accuracy or outside-user test. Batch 1 adds documentation only; no app/analytics suites or model calls rerun. Public deployment, full security audit/two-account proof, broader model evaluation and outside-user testing remain pending. See tests/README.md.</li>
+          </ul>
+        </details>
       </div>
 
       <div class="log-entry" id="build-4">
@@ -410,14 +349,23 @@
         <p><strong>Streamlit polish.</strong> Warm-white surfaces and slate buttons carry through sign-in, the class and project library, the draft editor, and saved feedback. Class and feedback status colors still carry their original meaning. The local walkthrough covered desktop and emulated mobile and tablet layouts.</p>
         <p><strong>Hosted verification.</strong> Release <code>8ddfea7</code> opened a sample Draft 1 from project history and completed one synthetic guest review on prompt v1.3. PostHog received the confirmation event and masked inputs and feedback in replay. The two hosted requests added $0.007087525 in inference and 44.90 seconds of provider request time. Signed-in archive saves and replay remain open.</p>
         <p><strong>Evaluation scope.</strong> One run per case per prompt was scored against the fixed reference. The 38/40 score measures this test set.</p>
+        <details>
+          <summary>Read additional Build 4 checkpoints</summary>
+          <ul>
+            <li><strong>Nov 24–25 Build 4 evidence.</strong> Ten paired synthetic trials scored 36/40 before and 38/40 after a review prompt change. Two user reports prompted fixes for a token-limit error and hard-to-find saved reviews. The second user tested on the builder’s laptop while signed in with the builder’s account. Release 8ddfea7 passed 63 Python and seven Node checks locally. The public app reopened a sample review and completed one synthetic guest review with masked replay. The builder reported three hours of work across the week.</li>
+            <li><strong>Nov 24 model output budgets.</strong> A tester reported an output token limit error. The affected stage is unknown. The local extraction budget rose to 10,000 tokens, and the draft review default and maximum rose to 50,000. Focused tests reproduced the old budgets. The release preflight passed all 63 Python tests and seven Node tests. Live provider verification and deployment remained pending at this checkpoint. See tests/README.md.</li>
+          </ul>
+        </details>
       </div>
 
-      <div class="log-entry">
-        <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
+      <div class="log-entry" id="build-5">
+        <h3>Build 5 · Launch and demo</h3>
+        <p class="meta">Due December 7 at noon ET.</p>
         <ul>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Release checks.</strong> The November 30 signed-out browser scan found no credential matches. The timed rollback check is pending.</li>
+          <li><strong>Video.</strong> Record one complete guest review on the live app and add the two-minute video to the demo section.</li>
+          <li><strong>Product Page.</strong> The local desktop preview and static checks passed. The mobile preview remains pending. <a href="https://github.com/building-with-ai-f26/vz2228-RubricRadar/blob/main/tests/README.md#december-2--build-5-product-page-preflight">Verification log</a>.</li>
+          <li><strong>Build 5 totals.</strong> Weekly spend and builder hours are pending.</li>
         </ul>
       </div>
     </section>
