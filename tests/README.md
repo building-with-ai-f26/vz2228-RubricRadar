@@ -513,3 +513,11 @@ With builder approval, pushed baseline `ca07f63` to `build5-rollback-drill` and 
 On the working tree based on `ca07f63`, reviewed the Build 1 evidence and added a checkpoint linking to Build 5. Static checks verified the Build 5 section ID, the 4.108-second result, its evidence link, and removal of the pending rollback statement. `git diff --check` passed. This documentation update did not rerun the application or analytics suites or call a model. Incremental inference cost was $0. Elapsed time and active builder time were unreported. The builder approved publishing the Product Page and verification log to `main`.
 
 GitHub rejected the initial push of `e3c0fe0` because `main` had advanced to `cb6393c`. The newer commit added only `.devcontainer/devcontainer.json`. The documentation commit rebased cleanly on top of it, and a diff check confirmed the two documentation files were the only outgoing changes.
+
+### December 4 — Build 5 demo video preflight
+
+Reviewed the Build 1 evidence on the working tree based on `6826415` and replaced the pending video note with a link to the Demo section. The first macOS conversion attempt in the sandbox rejected MP4 with an empty list of supported output extensions. The approved retry produced a 32.4 MB fast-start MP4. Inspection of both containers confirmed H.264 video, AAC audio, and the same 124.13-second duration.
+
+Local headless Chrome played the video and reached the end after seeking at 1280-pixel desktop and 390-pixel phone widths. Both checks confirmed the video fits the viewport and has native controls and inline playback enabled. The browser check muted audio, so it did not assess sound quality. The physical phone and hosted playback checks are pending. App and analytics suites were not rerun. No model calls were made. Incremental inference cost was $0. Elapsed time and active builder time were unreported.
+
+The builder reported 2 hours for Build 5 overall. The Product Page records that total and lists weekly spend as pending. The final diff passed `git diff --check`.
