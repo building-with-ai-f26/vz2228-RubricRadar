@@ -477,3 +477,39 @@ Pushed `de228d7` to `main`. Two post-deployment checks on Streamlit each observe
 Reviewed the Build 1 status on the working tree based on `4e29f39`. The Product Page puts the live app and guest demo first, updates the final PRD, and groups checkpoints under their corresponding builds. Build 1 retains its prototype evidence. The duplicate November 18 Google configuration entry remains in Build 3. The video, timed rollback, weekly totals and mobile preview are pending.
 
 The first local preview server attempt was blocked by the sandbox. The approved loopback retry served the page, and Chrome displayed the headline, live-app link, demo and PRD on desktop. A later attempt to enter mobile preview was interrupted when Chrome state changed. The mechanical design scan flagged the existing scorecard footer and historical prose. The subsequent design hook reported no deterministic issues. Static checks passed for unique anchors, local assets, five milestone sections, placement of analytics screenshots and later checkpoints, and all ten Build 4 scorecard rows. No application or analytics suites or live model evaluations were rerun. Incremental inference cost was $0. Active builder time and total elapsed time were unreported. The builder approved publication to main.
+
+### December 2 — Build 5 Product Page publication
+
+Pushed `ca07f63` to `main`. The first sandboxed HTTPS request failed DNS resolution. The approved retry reached GitHub Pages and showed the previous version. A GitHub Actions query returned no workflow runs for the commit at that point. A later request with a revision query matched the committed HTML byte for byte, and a final request to the standard Product Page URL confirmed the same match. No app tests, model calls, or rollback rehearsal ran. Incremental inference cost was $0. Active builder time and total elapsed time were unreported.
+
+### December 4 — Build 5 log inventory and local rollback rehearsal
+
+GitHub Actions confirmed that the Product Page build and deploy jobs for `ca07f63` succeeded. The initial sandboxed Actions query could not connect to GitHub and worked on the approved network retry. The Streamlit URL first returned HTTP 303, a sandboxed redirect check failed DNS, and the approved cookie-less retry hit the redirect limit. With cookies enabled, the hosted URL returned HTTP 200 after three redirects. This checks public HTTPS reachability only. The authenticated Streamlit Cloud deployment and runtime logs, exact live revision, and live app render were unverified during this check. [GitHub Pages build job](https://github.com/building-with-ai-f26/vz2228-RubricRadar/actions/runs/46999106975/job/143886522980)
+
+Rehearsed with Streamlit 1.66.1 in a temporary local clone of `ca07f63`. The first harness run could not import Tornado. Switched to the installed WebSocket client, then hit the sandbox's loopback bind restriction. The approved loopback retry confirmed a clean baseline render, then served local commit `2e03c6a` with an intentionally injected runtime exception. Streamlit returned `ok` from its health endpoint while the app render failed. The server runtime log captured `RuntimeError: Build 5 synthetic rollback failure` in `app.py`.
+
+From detecting the render failure, stopping Streamlit, reverting the broken commit, restarting, and verifying a fresh render took **1.066 seconds**. Revert `28e2043` matched the baseline's complete Git tree, and a fresh Streamlit session rendered **Continue as guest** without an exception. The timer excludes cloud deployment and cold dependency installation. The drill was local, and the hosted two-minute target is still unverified. No Computer Use, remote pushes, hosted mutations, archive access, or model calls. Incremental inference cost was $0. Active builder time and total rehearsal duration were unreported.
+
+### December 4 — Builder-provided Streamlit Cloud logs
+
+The builder shared the production Cloud log excerpt for `rubricradar.streamlit.app`, branch `main`, entrypoint `app.py`. All timestamps are UTC. Repository startup began at 15:07:44, dependencies finished at 15:07:57, and Uvicorn started at 15:07:59.264, about 15 seconds after the first startup line. The runtime was Python 3.14.10 with Streamlit 1.66.1. Streamlit Cloud detected a known segfault in PyArrow 26.0.1 and replaced it with 24.0.0 during setup. A subsequent GitHub pull was logged at 15:08:16, followed by `Updated app!` at 15:08:18. Those two seconds cover Cloud's logged update interval. The excerpt contains no deployed commit SHA, deliberate application failure, post-update render check, or rollback. No new tests or inference calls ran for this evidence entry. Incremental agent inference cost was $0. Builder time and hosting cost were unreported.
+
+### December 4 — Hosted Build 5 rollback drill
+
+With builder approval, pushed baseline `ca07f63` to `build5-rollback-drill` and deployed a separate [Streamlit Cloud staging app](https://rubricradar-build5-drill.streamlit.app/) from `app.py`, using Python 3.14 and no app secrets. The Deploy form's advanced settings initially returned a stale accessibility element after dismissal. A fresh snapshot confirmed the repository, branch, entry point, and URL before deployment. The staging Cloud log shows startup at 15:13:59 UTC and Uvicorn startup at 15:14:13.822 UTC. A terminal WebSocket client confirmed the guest entry rendered before the drill began.
+
+| UTC, December 4 | Observation |
+| --- | --- |
+| 15:14:45.254 | Fresh baseline session rendered **Continue as guest**. |
+| 15:14:45.645 | Began pushing synthetic failure commit `2e03c6a`. |
+| 15:14:50.096 | Fresh hosted session reported a runtime exception. The Cloud log captured `RuntimeError: Build 5 synthetic rollback failure`. |
+| 15:14:50.097 | Began pushing prepared Git revert `28e2043`. Its Git tree matched `ca07f63`. |
+| 15:14:54.205 | Fresh hosted session rendered **Continue as guest** without an exception. |
+
+**Pass on staging.** A monotonic timer measured **4.108 seconds** from first observed failure to verified recovery, including the Git revert push and Streamlit Cloud propagation. The recovered render arrived about **8.56 seconds** after the broken push started. The Cloud log independently recorded GitHub pulls at 15:14:48 and 15:14:52 UTC and `Updated app!` at 15:14:50 and 15:14:54 UTC. Chrome downloaded the signed-in Cloud log and the local file was verified. This rehearsal covered a code-only rollback with a prepared revert and fresh guest startup. Cold dependency changes, archive behavior, database changes, production rollback, and inference were outside the drill. Production `main` was untouched. Incremental inference cost was $0. Active builder time and hosting cost were unreported.
+
+### December 4 — Build 5 rollback evidence publication preflight
+
+On the working tree based on `ca07f63`, reviewed the Build 1 evidence and added a checkpoint linking to Build 5. Static checks verified the Build 5 section ID, the 4.108-second result, its evidence link, and removal of the pending rollback statement. `git diff --check` passed. This documentation update did not rerun the application or analytics suites or call a model. Incremental inference cost was $0. Elapsed time and active builder time were unreported. The builder approved publishing the Product Page and verification log to `main`.
+
+GitHub rejected the initial push of `e3c0fe0` because `main` had advanced to `cb6393c`. The newer commit added only `.devcontainer/devcontainer.json`. The documentation commit rebased cleanly on top of it, and a diff check confirmed the two documentation files were the only outgoing changes.
