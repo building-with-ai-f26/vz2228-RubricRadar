@@ -148,5 +148,3 @@ with st.container(key='review_privacy'), st.expander('Privacy and review limits'
                'Live reviews send text to OpenRouter and a model provider using restricted privacy routing. '
                'Before real coursework, verify account logging settings and provider policies. '
                'Only share work you have permission to share.')
-
-raise RuntimeError('Build 5 synthetic rollback failure')
